@@ -1,29 +1,53 @@
 # Dental Clinic Appointment System
 
-At a dental clinic, a 5:30 pm appointment sometimes starts around 7:00 pm. This project studies that problem as a business analysis case and builds a system that shows patients and the dentist the realistic time.
+**A business analysis project with a working prototype.** At a dental clinic, a 5:30 pm appointment sometimes starts around 7:00 pm. This project looks at why patients wait, and gives them and the dentist one realistic, live time.
 
-**Status: in progress.** The clinic screen and patient booking work with invented sample data. It is not ready for real patients yet: see "Before real use" in the design.
+![Home page: "Know your real time before you leave home"](docs/images/home.png)
 
-## Working now
+## The problem
 
-- Today's queue, with an expected time for each patient that moves when a treatment runs long
-- Arrived → Start → Done, with undo
-- Phone bookings, walk-ins and emergencies; overlapping bookings are refused
-- Clinic login with one shared password; sessions last 12 hours
-- Services list, without prices
-- Opening hours with open/closed now, contact details, common questions (contact details are samples, kept in `app/src/lib/clinic.ts`)
-- Online booking from a phone: service, then day and time, then name and phone number
-- A private link for each patient with their expected time, how many are before them, and cancelling
-- Sinhala, Tamil and English (translations are drafts awaiting review)
+| Who | What happens today |
+|---|---|
+| Patient | Has to phone to book, then waits without knowing how long |
+| Clinic | Long treatments, emergencies and late arrivals may push every later appointment back, and nobody waiting can see it |
 
-## Next
+The problem was observed as a patient. The causes are still assumptions, and are labelled that way in the design until the dentist confirms them.
 
-Dentist interview, turn alerts, follow-up visits, waiting-time reports.
+## The solution
 
-## Documents
+<img src="docs/images/patient.png" alt="A patient's private page with their expected time and the number of patients before them" width="340" align="right">
 
-- [System design](docs/system-design.md)
-- [Clinic screen plan](docs/plans/2026-12-25-clinic-screen.md)
+**For patients**
+- Book from a phone: service, time, name and number
+- A private link shows the expected time now and how many patients are before them
+- Cancel from the same link, without an account
+- Sinhala, Tamil and English
+
+**For the clinic**
+- One list for online, phone, walk-in and emergency patients
+- One main button per patient: Arrived → Start → Finish
+- Expected times move by themselves when a treatment runs long or an emergency arrives
+- Overlapping bookings are refused, and the list is protected by a login
+
+<br clear="right">
+
+## Business analysis work
+
+| Step | Where to find it |
+|---|---|
+| Problem, goals, scope and success measure | [System design](docs/system-design.md), sections 1 and 2 |
+| Users, needs and business rules | [System design](docs/system-design.md), sections 3 and 5 |
+| Options compared, with a recommendation | [System design](docs/system-design.md), section 6 |
+| Privacy and what is needed before real use | [System design](docs/system-design.md), section 7 |
+| Stakeholder interview plan: demo script, 6 questions, answer sheet | [Dentist meeting](docs/dentist-demo.md) |
+
+**Success measure:** the median and longest wait, compared before and after. No improvement is claimed until it is measured.
+
+## Status
+
+The prototype works with **invented data only**. The clinic, dentist, address and phone number on the site are not real, and it is not ready for real patients.
+
+**Next:** interview the dentist, confirm the requirements, then turn alerts, follow-up visits and waiting-time reports. The Sinhala and Tamil text still needs a review by fluent speakers.
 
 ## Run it
 
@@ -37,12 +61,19 @@ npm run build
 npm start
 ```
 
-`set-password` (or `npm run set-password:window`, a small window on Windows) asks for the clinic password and keeps only its hash, in `app/.env.local`, which Git ignores. Run it again to change the password, then restart the app.
+Then open http://localhost:3000 for patients and http://localhost:3000/clinic for the clinic.
 
-Open http://localhost:3000 for patients and http://localhost:3000/clinic for the clinic. Data is stored in `app/.data`; stop the app and delete that folder to start again with fresh sample data.
+<details>
+<summary>More about setup</summary>
 
-`npm start` and `npm test` pass `--liftoff-only` to Node, because the embedded database can otherwise run out of memory on an 8 GB laptop. `npm run dev` (live reload while coding) cannot use that setting, so close other programs first if it stops with "out of memory: Zone".
+- `npm run set-password` asks for the clinic password and keeps only its hash, in `app/.env.local`, which Git ignores. On Windows, `npm run set-password:window` does the same in a small window. Restart the app after changing it.
+- Data is stored in `app/.data`. Stop the app and delete that folder to start again with fresh sample data.
+- The clinic's contact details are in `app/src/lib/clinic.ts`.
+- `npm start` and `npm test` pass `--liftoff-only` to Node, because the embedded database can otherwise run out of memory on an 8 GB laptop. `npm run dev` cannot use that setting, so close other programs first if it stops with "out of memory: Zone".
+- Checks: `npm test` and `npm run typecheck`
 
-Checks: `npm test` and `npm run typecheck`
+</details>
 
-Built with Next.js, TypeScript and PostgreSQL (PGlite), with help from Claude Code.
+## Built with
+
+Next.js, React, TypeScript and PostgreSQL (PGlite), tested with Vitest. Developed with help from Claude Code.
