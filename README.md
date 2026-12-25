@@ -11,6 +11,7 @@ At a dental clinic, a 5:30 pm appointment sometimes starts around 7:00 pm. This 
 - Phone bookings, walk-ins and emergencies; overlapping bookings are refused
 - Clinic login with one shared password; sessions last 12 hours
 - Services list, without prices
+- Opening hours with open/closed now, contact details, common questions (contact details are samples, kept in `app/src/lib/clinic.ts`)
 - Online booking from a phone: service, then day and time, then name and phone number
 - A private link for each patient with their expected time, how many are before them, and cancelling
 - Sinhala, Tamil and English (translations are drafts awaiting review)

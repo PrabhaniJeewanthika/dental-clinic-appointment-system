@@ -5,6 +5,7 @@ import { getDb } from "@/lib/db";
 import { openDays } from "@/lib/patient";
 import { clinicTime, showDay, showTime } from "@/lib/time";
 import { messages, treatmentName } from "@/messages";
+import { Footer } from "../footer";
 import { Header } from "../header";
 import { currentLanguage } from "../language";
 import { ServicePicture } from "../tooth";
@@ -74,6 +75,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
           </>
         )}
       </main>
+      <Footer lang={lang} />
     </>
   );
 }

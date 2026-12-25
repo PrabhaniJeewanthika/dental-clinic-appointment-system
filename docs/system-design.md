@@ -83,7 +83,7 @@ PATIENT                          CLINIC: TODAY
 
 ### Look
 
-- Professional and plain: white page, blue for actions, one animated tooth beside the current patient. Animation stops for people who turn motion off.
+- Professional and plain: white page, dark teal for actions, serif headings, and plain chart-style pictures without cartoon faces. A small dental mirror moves beside the current patient. Animation stops for people who turn motion off.
 - One main button per patient. Less common choices sit under "More options".
 - On phones, two fixed buttons jump to the waiting list and the add form.
 

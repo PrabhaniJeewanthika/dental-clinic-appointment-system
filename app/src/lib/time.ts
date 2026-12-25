@@ -26,6 +26,9 @@ export const showDay = (day: string, lang: string) =>
     weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Colombo",
   });
 
+export const showWeekday = (day: string, lang: string) =>
+  new Date(`${day}T12:00:00+05:30`).toLocaleDateString(`${lang}-LK`, { weekday: "long", timeZone: "Asia/Colombo" });
+
 export const showTime = (d: Date) =>
   d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Colombo" })
     .replace(/\s/g, "\u00a0"); // keeps "5:30 PM" on one line

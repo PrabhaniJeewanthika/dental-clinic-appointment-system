@@ -1,58 +1,58 @@
-import { ToothShape } from "./tooth";
+import { Mark } from "./tooth";
 
-/** The home page picture: a tooth relaxed in the dentist's chair, with its real time on a phone. */
+/** The home page picture: the dentist's chair, ready, and the patient's real time on a phone. */
 export function ClinicScene() {
   return (
     <svg className="scene" viewBox="0 0 640 440" aria-hidden="true">
-      {/* Window */}
+      {/* Window with blinds */}
       <g>
-        <rect x="60" y="46" width="150" height="150" rx="6" fill="#fff" />
-        <rect x="70" y="56" width="130" height="130" fill="#bfe0f5" />
-        <circle className="sun" cx="164" cy="92" r="19" fill="#ffd36b" />
-        <path d="M70 160c22-22 40-20 58-4 20-20 46-18 72 4v26H70z" fill="#7cc4a0" />
-        <path className="cloud" d="M84 108a10 10 0 0 1 4-19 14 14 0 0 1 27 2 9 9 0 0 1 1 17z" fill="#fff" />
-        <path d="M135 56v130M70 121h130" stroke="#fff" strokeWidth="6" />
+        <rect x="70" y="40" width="190" height="170" fill="#f7faf9" />
+        <path d="M82 58h166M82 76h166M82 94h166M82 112h166M82 130h166M82 148h166M82 166h166M82 184h166" stroke="#c9d8d6" strokeWidth="9" />
+        <rect x="70" y="40" width="190" height="170" fill="none" stroke="#a9bfbd" strokeWidth="5" />
       </g>
       {/* Clock */}
       <g>
-        <circle cx="288" cy="88" r="38" fill="#fff" stroke="#1d4fa3" strokeWidth="7" />
-        <path d="M288 60v5M288 111v5M260 88h5M311 88h5" stroke="#8590a6" strokeWidth="4" strokeLinecap="round" />
-        <path d="M288 88 274 103" stroke="#1b2640" strokeWidth="6" strokeLinecap="round" />
-        <path className="minute" d="M288 88V67" stroke="#1b2640" strokeWidth="4" strokeLinecap="round" />
-        <circle cx="288" cy="88" r="4" fill="#ec9c98" />
+        <circle cx="330" cy="86" r="34" fill="#f7faf9" stroke="#0c3f42" strokeWidth="5" />
+        <path d="M330 60v5M330 107v5M304 86h5M351 86h5" stroke="#7d9291" strokeWidth="3" />
+        <path d="M330 86 317 99" stroke="#16282b" strokeWidth="5" strokeLinecap="round" />
+        <path className="minute" d="M330 86V66" stroke="#16282b" strokeWidth="3" strokeLinecap="round" />
       </g>
-      {/* Floor */}
-      <path d="M0 392h640" stroke="#a9c1e4" strokeWidth="6" strokeLinecap="round" />
-      {/* Plant */}
+      <path d="M0 396h640" stroke="#a9bfbd" strokeWidth="4" />
+      {/* Cabinet */}
       <g>
-        <path d="M62 340c-34-22-34-62-20-86 22 18 28 52 20 86zM66 340c-4-46 12-76 34-90 10 34-4 70-34 90zM64 342c-6-30-4-70 4-100 14 34 12 70-4 100z" fill="#3f9a72" />
-        <path d="M34 336h62l-8 53H42z" fill="#ec9c98" />
+        <path d="M24 296h112v96H24z" fill="#cddbd9" />
+        <path d="M18 288h124v10H18z" fill="#0c3f42" />
+        <path d="M24 328h112M24 360h112" stroke="#a9bfbd" strokeWidth="3" />
+        <path d="M70 313h20M70 345h20M70 377h20" stroke="#5f7776" strokeWidth="4" strokeLinecap="round" />
+        <path d="M44 288v-26M56 288v-34M68 288v-22" stroke="#7d9291" strokeWidth="4" strokeLinecap="round" />
+        <path d="M36 264h40l-4 24H40z" fill="#f7faf9" />
       </g>
       {/* Lamp */}
-      <g className="lamp">
-        <path d="M470 0v36l-76 44" fill="none" stroke="#8590a6" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" />
-        <path d="M372 66l40 30-22 22c-20-6-32-22-34-38z" fill="#1d4fa3" />
-        <path d="M356 80c2 16 14 32 34 38l-74 84-46-34z" fill="#ffe9a8" opacity=".55" />
+      <g>
+        <path d="M430 0v44l-64 74" fill="none" stroke="#7d9291" strokeWidth="7" strokeLinejoin="round" />
+        <path className="light" d="M330 138l52 26-96 112-62-46z" fill="#fff" />
+        <path d="M322 128c12-16 34-18 50-8 12 8 18 22 16 34l-66-26z" fill="#0c3f42" />
       </g>
       {/* Chair */}
       <g>
-        <path d="M268 388h134" stroke="#153c7e" strokeWidth="12" strokeLinecap="round" />
-        <path d="M322 326h28v58h-28z" fill="#8590a6" />
-        <path d="M160 180c-14-12 2-34 20-24l22 14c16 10 52 84 66 104h128c26 0 30 38 4 40H262c-18 0-28-6-36-20z" fill="#1d4fa3" />
-        <path d="M172 178c-6-6 2-14 10-10l14 10c14 12 48 80 64 104h134c10 0 12 14 0 16H264c-12 0-18-4-24-14z" fill="#3f74cc" />
+        <path d="M232 392h150" stroke="#0c3f42" strokeWidth="10" strokeLinecap="round" />
+        <path d="M290 338h34v50h-34z" fill="#7d9291" />
+        <path d="M176 164c10-8 26-6 34 5l12 17c5 8 3 16-4 21s-16 4-21-3l-24-26c-4-5-3-10 3-14z" fill="#12595a" />
+        <path d="M200 214c10-8 24-5 31 6l42 72h112c10 0 18 5 23 13l22 38c5 10-10 18-17 9l-20-26H262c-14 0-24-6-31-17l-36-76c-4-8-2-14 5-19z" fill="#12595a" />
+        <path d="M212 222c5-3 11-1 14 4l42 72h114" fill="none" stroke="#3b8180" strokeWidth="6" strokeLinecap="round" />
+        <path d="M262 268h70" stroke="#0c3f42" strokeWidth="11" strokeLinecap="round" />
       </g>
-      {/* Patient */}
-      <g transform="translate(186 128) scale(1.12) rotate(-8 80 80)"><ToothShape /></g>
       {/* Phone with the live time */}
-      <g className="phone">
-        <rect x="446" y="122" width="150" height="256" rx="22" fill="#1b2640" />
-        <rect x="456" y="134" width="130" height="232" rx="13" fill="#fff" />
-        <rect x="468" y="150" width="106" height="70" rx="8" fill="#153c7e" />
-        <g transform="translate(494 153) scale(.34)"><ToothShape /></g>
-        <text x="521" y="263" textAnchor="middle" className="phone-time">6:10</text>
-        <rect x="486" y="278" width="70" height="8" rx="4" fill="#d5dbe6" />
-        <g className="dots"><circle cx="497" cy="318" r="10" /><circle cx="521" cy="318" r="10" /><circle className="me" cx="545" cy="318" r="12" /></g>
-        <rect x="496" y="346" width="50" height="6" rx="3" fill="#d5dbe6" />
+      <g>
+        <rect x="462" y="116" width="148" height="262" rx="20" fill="#16282b" />
+        <rect x="471" y="126" width="130" height="242" rx="12" fill="#fff" />
+        <path d="M471 138a12 12 0 0 1 12-12h106a12 12 0 0 1 12 12v40H471z" fill="#0c3f42" />
+        <svg x="520" y="136" width="32" height="34"><Mark /></svg>
+        <text x="536" y="236" textAnchor="middle" className="phone-time">6:10</text>
+        <path d="M502 256h68" stroke="#d3dddc" strokeWidth="7" strokeLinecap="round" />
+        <path d="M490 300h92" stroke="#d3dddc" strokeWidth="6" strokeLinecap="round" />
+        <path className="progress" d="M490 300h92" stroke="#b08436" strokeWidth="6" strokeLinecap="round" />
+        <rect x="490" y="326" width="92" height="24" rx="4" fill="#12595a" />
       </g>
     </svg>
   );

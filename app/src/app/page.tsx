@@ -3,6 +3,8 @@ import { listTreatments } from "@/lib/appointments";
 import { getDb } from "@/lib/db";
 import { messages, treatmentName, type Messages } from "@/messages";
 import { ClinicScene } from "./clinic-scene";
+import { AboutClinic } from "./about-clinic";
+import { Footer } from "./footer";
 import { Header } from "./header";
 import { currentLanguage } from "./language";
 import { ServicePicture } from "./tooth";
@@ -41,7 +43,9 @@ export default async function HomePage() {
             </li>
           ))}
         </ul>
+        <AboutClinic t={t} lang={lang} now={new Date()} />
       </main>
+      <Footer lang={lang} />
     </>
   );
 }

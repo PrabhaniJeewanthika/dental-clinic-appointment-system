@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LANGUAGES, messages, type Language } from "@/messages";
+import { Mark } from "./tooth";
 import { logOut, setLanguage } from "./actions";
 
 /** Patient pages never link to the clinic screen. */
@@ -7,10 +8,11 @@ export function Header({ lang, page }: { lang: Language; page: "clinic" | "patie
   const t = messages[lang];
   return (
     <header className="top">
-      <p className="brand">{t.appName}</p>
+      <p className="brand"><Mark />{t.appName}</p>
       <nav className="pages">
         {page === "clinic" && <Link href="/clinic">{t.appointments}</Link>}
-        <Link href="/">{t.services}</Link>
+        <Link href="/#services">{t.services}</Link>
+        {page === "patient" && <Link href="/#visit">{t.visitUs}</Link>}
         {page === "clinic" && <form action={logOut}><button>{t.logOut}</button></form>}
       </nav>
       <form action={setLanguage} className="languages">

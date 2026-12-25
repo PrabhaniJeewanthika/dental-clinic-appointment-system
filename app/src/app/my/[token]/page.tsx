@@ -5,6 +5,7 @@ import { patientView, type PatientView } from "@/lib/patient";
 import { clinicDay, MINUTE, showDay, showTime } from "@/lib/time";
 import { fill, messages, treatmentName, type Messages } from "@/messages";
 import { AutoRefresh } from "../../auto-refresh";
+import { Footer } from "../../footer";
 import { Header } from "../../header";
 import { currentLanguage } from "../../language";
 import { QueuePicture, ServicePicture, Tooth } from "../../tooth";
@@ -43,6 +44,7 @@ export default async function MyAppointmentPage({ params }: { params: Promise<{ 
       <>
         <Header lang={lang} page="patient" />
         <main className="narrow"><h1>{t.linkNotFound}</h1><Link href="/">{t.bookAnother}</Link></main>
+        <Footer lang={lang} />
       </>
     );
   }
@@ -55,7 +57,7 @@ export default async function MyAppointmentPage({ params }: { params: Promise<{ 
       <Header lang={lang} page="patient" />
       <main className="narrow">
         <section className="turn">
-          <Tooth busy={a.status === "in_chair"} happy={upcoming || a.status === "done"} />
+          <Tooth busy={a.status === "in_chair"} />
           <div>
             <h1>{headline(t, view, now)}</h1>
             {upcoming && a.status === "booked" && <p>{t.isBooked}</p>}
@@ -82,6 +84,7 @@ export default async function MyAppointmentPage({ params }: { params: Promise<{ 
           </>
         ) : a.status !== "in_chair" && <Link href="/">{t.bookAnother}</Link>}
       </main>
+      <Footer lang={lang} />
     </>
   );
 }
