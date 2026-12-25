@@ -1,7 +1,7 @@
 import { addMinutes, MINUTE } from "./time";
 
 export type Status = "booked" | "arrived" | "in_chair" | "done" | "no_show" | "cancelled";
-export type Kind = "phone" | "walk_in" | "emergency";
+export type Kind = "phone" | "online" | "walk_in" | "emergency";
 
 export type QueueItem = {
   id: number;

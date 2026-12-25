@@ -89,6 +89,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 12px 28px 56px; }
 .chair .more summary { text-align: left; color: #fff; }
 .more summary::-webkit-details-marker { display: none; }
 .more > div { display: grid; gap: 8px; }
+.more > div a { display: grid; align-items: center; min-height: 48px; }
 .closed { margin-top: 28px; }
 .closed > summary { padding: 10px 0; font-weight: 600; }
 .error { color: var(--alert); font-weight: 600; }
@@ -108,12 +109,43 @@ legend { font-weight: 600; padding: 0; }
 
 .pages { display: flex; flex-wrap: wrap; gap: 0 24px; margin-right: auto; }
 .pages a { display: inline-flex; align-items: center; min-height: 48px; }
-.pages a[aria-current] { color: var(--ink); font-weight: 700; text-decoration: none; }
 .intro { display: flex; gap: 28px; align-items: center; background: var(--blue-dark); color: #fff; padding: 24px 28px; border-radius: 5px; }
-.services dl { margin: 28px 0 0; columns: 2; column-gap: 56px; }
-.services dl > div { break-inside: avoid; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.services dt { font-weight: 700; font-size: 20px; }
-.services dd { margin: 0; color: var(--quiet); }
+.services { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+.services a { display: grid; padding: 16px 0; height: 100%; border-bottom: 1px solid var(--line); color: var(--quiet); text-decoration: none; align-content: start; }
+.services a:hover strong { text-decoration: underline; }
+.services strong { font-size: 20px; color: var(--ink); }
+.services em { font-style: normal; font-weight: 600; color: var(--blue); }
+
+/* Patient booking */
+.narrow { max-width: 720px; }
+.narrow h1 { margin: 20px 0 14px; }
+.narrow h2 { margin: 28px 0 10px; }
+.narrow label { display: grid; gap: 4px; font-weight: 600; }
+.narrow input { width: 100%; font-weight: 400; }
+.picked { display: flex; flex-wrap: wrap; gap: 0 20px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.picked a { display: inline-flex; align-items: center; min-height: 48px; }
+.days, .times { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.times { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.days a, .times a { display: grid; place-items: center; text-align: center; min-height: 52px; padding: 6px 10px; border: 1px solid #8590a6; border-radius: 5px; text-decoration: none; color: var(--ink); }
+.days a:hover, .times a:hover { background: var(--shade); }
+.times a { font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; }
+.days a[aria-current] { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+
+.later summary { padding: 10px 0; color: var(--blue); }
+
+.turn { background: var(--blue-dark); color: #fff; padding: 24px 28px; border-radius: 5px; display: flex; gap: 24px; align-items: center; }
+.turn h1 { margin: 0; }
+.facts { margin: 8px 0 16px; }
+.facts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--quiet); }
+.facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.facts .big { align-items: center; }
+.facts .big dd { font-size: 36px; line-height: 1.3; }
+.save { background: var(--shade); border-radius: 5px; padding: 18px 20px; margin: 20px 0; }
+.save div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.cancel summary { color: var(--alert); padding: 10px 0; }
+.cancel form { display: grid; gap: 10px; justify-items: start; }
+.cancel button { border-color: var(--alert); color: var(--alert); font-weight: 600; }
 
 @media (max-width: 960px) {
   .top { padding: 8px 16px; }
@@ -130,7 +162,11 @@ legend { font-weight: 600; padding: 0; }
 @media (max-width: 640px) {
   h1 { font-size: 25px; }
   .intro { padding: 18px; gap: 16px; }
-  .services dl { columns: 1; }
+  .services { grid-template-columns: 1fr; }
+  .days { grid-template-columns: 1fr 1fr; }
+  .times { grid-template-columns: repeat(3, 1fr); }
+  .times a { padding: 6px 4px; }
+  .turn { padding: 18px; gap: 16px; }
   .chair { padding: 18px; gap: 14px; align-items: flex-start; }
   .chair .name { font-size: 24px; }
   .tooth { width: 76px; }

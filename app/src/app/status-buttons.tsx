@@ -12,9 +12,9 @@ const OTHER: Record<Status, Action[]> = {
   done: ["undo"], no_show: ["undo"], cancelled: ["undo"],
 };
 
-type Props = { id: number; status: Status; t: Messages; isToday: boolean; chairBusy?: boolean };
+type Props = { id: number; status: Status; t: Messages; isToday: boolean; chairBusy?: boolean; token?: string };
 
-export function StatusButtons({ id, status, t, isToday, chairBusy }: Props) {
+export function StatusButtons({ id, status, t, isToday, chairBusy, token }: Props) {
   const [result, action, pending] = useActionState(move, null);
   const main = MAIN[status];
   const showMain = main && (isToday || main === "done") && !(main === "start" && chairBusy);
@@ -30,7 +30,7 @@ export function StatusButtons({ id, status, t, isToday, chairBusy }: Props) {
       {closed ? others : (
         <details key={status} className="more">
           <summary>{t.more}</summary>
-          <div>{others}</div>
+          <div>{others}{token && <a href={`/my/${token}`} target="_blank">{t.patientPage}</a>}</div>
         </details>
       )}
       {result && !result.ok && <p role="alert" className="error">{t[result.error]}</p>}

@@ -96,6 +96,9 @@ PATIENT                          CLINIC: TODAY
 - Expected time is labelled an estimate and never shown earlier than the booked time.
 - Every status change stores a timestamp. Reports use these.
 - Phone booking stays available through the clinic screen.
+- Online booking covers the next 14 days, needs 30 minutes notice, and starts every 15 minutes inside opening hours.
+- One phone number can hold 4 upcoming online bookings, so families can book but nobody can fill the diary.
+- Patients can cancel until the clinic marks them as arrived.
 
 ## 6. Approaches considered
 
@@ -126,6 +129,7 @@ PATIENT                          CLINIC: TODAY
 2. Is the service list right, and how long does each treatment take?
 3. Who would press Arrived / Start / Done: the dentist or an assistant?
 4. Should online bookings be confirmed automatically or approved by the clinic?
-5. Should turn alerts be free browser notifications, or SMS that the clinic pays for?
+5. What are the opening hours? The draft uses Monday to Saturday, 4:00 pm to 8:00 pm.
+6. Should turn alerts be free browser notifications, or SMS that the clinic pays for?
 
 Until answered, version 1 assumes an assistant updates statuses and bookings are confirmed automatically.

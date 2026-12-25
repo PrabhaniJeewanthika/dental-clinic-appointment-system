@@ -2,8 +2,10 @@
 
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { addAppointment, moveAppointment, type NewAppointment, type Result } from "@/lib/appointments";
+import { redirect } from "next/navigation";
+import { addAppointment, moveAppointment, type ErrorKey, type NewAppointment, type Result } from "@/lib/appointments";
 import { getDb } from "@/lib/db";
+import { bookOnline, cancelByPatient, type OnlineBooking } from "@/lib/patient";
 import { isLanguage } from "@/messages";
 
 const text = (form: FormData, key: string) => {
@@ -26,7 +28,7 @@ export async function add(prev: AddState, form: FormData): Promise<AddState> {
     treatment: text(form, "treatment"), day: text(form, "day"), time: text(form, "time"),
   };
   const result = await addAppointment(await getDb(), values, new Date());
-  revalidatePath("/");
+  revalidatePath("/clinic");
   return { result, values, attempt: (prev?.attempt ?? 0) + 1 };
 }
 
@@ -34,6 +36,27 @@ export async function move(_prev: Result | null, form: FormData): Promise<Result
   const result = await moveAppointment(
     await getDb(), Number(text(form, "id")), text(form, "seen"), text(form, "action"), new Date(),
   );
-  revalidatePath("/");
+  revalidatePath("/clinic");
+  return result;
+}
+
+export type BookState = { error: ErrorKey; name: string; phone: string; attempt: number } | null;
+
+export async function book(prev: BookState, form: FormData): Promise<BookState> {
+  const input: OnlineBooking = {
+    name: text(form, "name"), phone: text(form, "phone"),
+    treatment: text(form, "treatment"), day: text(form, "day"), time: text(form, "time"),
+  };
+  const result = await bookOnline(await getDb(), input, new Date());
+  if (!result.ok) {
+    return { error: result.error, name: input.name, phone: input.phone, attempt: (prev?.attempt ?? 0) + 1 };
+  }
+  redirect(`/my/${result.token}`);
+}
+
+export async function cancelMine(_prev: Result | null, form: FormData): Promise<Result> {
+  const token = text(form, "token");
+  const result = await cancelByPatient(await getDb(), token, new Date());
+  revalidatePath(`/my/${token}`);
   return result;
 }

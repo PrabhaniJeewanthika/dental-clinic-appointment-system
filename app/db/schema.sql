@@ -6,10 +6,12 @@ create table if not exists treatments (
 
 create table if not exists appointments (
   id integer generated always as identity primary key,
+  -- Random and unguessable: whoever has it can open the patient's page.
+  token text not null unique default replace(gen_random_uuid()::text, '-', ''),
   patient_name text not null check (length(patient_name) between 1 and 80),
   phone text,
   treatment_id text not null references treatments(id),
-  kind text not null check (kind in ('phone', 'walk_in', 'emergency')),
+  kind text not null check (kind in ('phone', 'online', 'walk_in', 'emergency')),
   day date not null,
   starts_at timestamptz not null,
   ends_at timestamptz not null check (ends_at > starts_at),

@@ -2,7 +2,7 @@
 
 At a dental clinic, a 5:30 pm appointment sometimes starts around 7:00 pm. This project studies that problem as a business analysis case and builds a system that shows patients and the dentist the realistic time.
 
-**Status: in progress.** The clinic screen works with invented sample data. It is not ready for real patients: there is no login yet.
+**Status: in progress.** The clinic screen and patient booking work with invented sample data. It is not ready for real patients: anyone who knows the address can open the clinic screen, because there is no login yet.
 
 ## Working now
 
@@ -10,11 +10,13 @@ At a dental clinic, a 5:30 pm appointment sometimes starts around 7:00 pm. This 
 - Arrived → Start → Done, with undo
 - Phone bookings, walk-ins and emergencies; overlapping bookings are refused
 - Services list, without prices
+- Online booking from a phone: service, then day and time, then name and phone number
+- A private link for each patient with their expected time, how many are before them, and cancelling
 - Sinhala, Tamil and English (translations are drafts awaiting review)
 
 ## Next
 
-Dentist interview, clinic login, online booking for patients, follow-up visits, waiting-time reports.
+Dentist interview, clinic login, turn alerts, follow-up visits, waiting-time reports.
 
 ## Documents
 
@@ -32,7 +34,7 @@ npm run build
 npm start
 ```
 
-Open http://localhost:3000. Data is stored in `app/.data`; stop the app and delete that folder to start again with fresh sample data.
+Open http://localhost:3000 for patients and http://localhost:3000/clinic for the clinic. Data is stored in `app/.data`; stop the app and delete that folder to start again with fresh sample data.
 
 `npm start` and `npm test` pass `--liftoff-only` to Node, because the embedded database can otherwise run out of memory on an 8 GB laptop. `npm run dev` (live reload while coding) cannot use that setting, so close other programs first if it stops with "out of memory: Zone".
 

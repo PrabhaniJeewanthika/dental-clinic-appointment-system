@@ -7,17 +7,19 @@ export type Appointment = QueueItem & {
   phone: string | null;
   treatment: string;
   endsAt: Date;
+  token: string;
 };
 
 export type ErrorKey =
   | "errName" | "errPhone" | "errTreatment" | "errTime" | "errPast"
-  | "errSlotTaken" | "errChanged" | "errChairBusy";
+  | "errSlotTaken" | "errChanged" | "errChairBusy" | "errTooMany";
 export type Result = { ok: true } | { ok: false; error: ErrorKey };
 
 export type NewAppointment = {
   kind: string; name: string; phone: string; treatment: string; day: string; time: string;
 };
 
+// What staff can choose; online bookings come only from patients.
 const KINDS: Kind[] = ["phone", "walk_in", "emergency"];
 const fail = (error: ErrorKey): Result => ({ ok: false, error });
 
@@ -29,7 +31,7 @@ export function cleanPhone(raw: string): string | null {
 
 export async function listDay(db: PGlite, day: string): Promise<Appointment[]> {
   const { rows } = await db.query<Appointment>(
-    `select a.id, a.kind, a.status, a.patient_name as name, a.phone, a.treatment_id as treatment,
+    `select a.id, a.token, a.kind, a.status, a.patient_name as name, a.phone, a.treatment_id as treatment,
             a.starts_at as "startsAt", a.ends_at as "endsAt", a.started_at as "startedAt",
             (extract(epoch from a.ends_at - a.starts_at) / 60)::int as minutes
        from appointments a where a.day = $1 order by a.starts_at, a.id`,
@@ -86,18 +88,32 @@ export async function addAppointment(db: PGlite, input: NewAppointment, now: Dat
     start = kind === "emergency" ? now : await nextFreeStart(db, now, treatment.minutes);
   }
 
+  const added = await insertAppointment(db, {
+    name, phone, treatment, kind, start, arrivedAt: kind === "phone" ? null : now,
+  });
+  return added.ok ? { ok: true } : added;
+}
+
+type Row = {
+  name: string; phone: string | null; treatment: { id: string; minutes: number };
+  kind: Kind; start: Date; arrivedAt: Date | null;
+};
+
+export async function insertAppointment(
+  db: PGlite, row: Row,
+): Promise<{ ok: true; token: string } | { ok: false; error: ErrorKey }> {
   try {
-    await db.query(
+    const { rows } = await db.query<{ token: string }>(
       `insert into appointments
          (patient_name, phone, treatment_id, kind, day, starts_at, ends_at, status, arrived_at)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-      [name, phone, treatment.id, kind, clinicDay(start), start.toISOString(),
-       addMinutes(start, treatment.minutes).toISOString(),
-       kind === "phone" ? "booked" : "arrived", kind === "phone" ? null : now.toISOString()],
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9) returning token`,
+      [row.name, row.phone, row.treatment.id, row.kind, clinicDay(row.start), row.start.toISOString(),
+       addMinutes(row.start, row.treatment.minutes).toISOString(),
+       row.arrivedAt ? "arrived" : "booked", row.arrivedAt?.toISOString() ?? null],
     );
-    return { ok: true };
+    return { ok: true, token: rows[0].token };
   } catch (e) {
-    if (pgCode(e) === "23P01") return fail("errSlotTaken");
+    if (pgCode(e) === "23P01") return { ok: false, error: "errSlotTaken" };
     throw e;
   }
 }
