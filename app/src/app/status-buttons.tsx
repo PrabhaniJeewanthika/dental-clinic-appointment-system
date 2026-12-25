@@ -1,0 +1,32 @@
+"use client";
+
+import { useActionState } from "react";
+import type { Action } from "@/lib/appointments";
+import type { Status } from "@/lib/queue";
+import type { Messages } from "@/messages";
+import { move } from "./actions";
+
+const MAIN: Partial<Record<Status, Action>> = { booked: "arrive", arrived: "start", in_chair: "done" };
+const OTHER: Record<Status, Action[]> = {
+  booked: ["no_show", "cancel"], arrived: ["undo", "cancel"], in_chair: ["undo"],
+  done: ["undo"], no_show: ["undo"], cancelled: ["undo"],
+};
+
+type Props = { id: number; status: Status; t: Messages; isToday: boolean; chairBusy?: boolean };
+
+export function StatusButtons({ id, status, t, isToday, chairBusy }: Props) {
+  const [result, action, pending] = useActionState(move, null);
+  const main = MAIN[status];
+  const showMain = main && (isToday || main === "done") && !(main === "start" && chairBusy);
+  return (
+    <form action={action} className="actions">
+      <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="seen" value={status} />
+      {showMain && <button className="main" name="action" value={main} disabled={pending}>{t[main]}</button>}
+      {OTHER[status].map((a) => (
+        <button key={a} name="action" value={a} disabled={pending}>{t[a]}</button>
+      ))}
+      {result && !result.ok && <p role="alert" className="error">{t[result.error]}</p>}
+    </form>
+  );
+}
