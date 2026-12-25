@@ -3,7 +3,7 @@ import { si } from "./si";
 import { ta } from "./ta";
 
 export type { Messages };
-export const LANGUAGES = { si: "සිංහල", ta: "தமிழ்", en: "English" } as const;
+export const LANGUAGES = { en: "English", si: "සිංහල", ta: "தமிழ்" } as const;
 export type Language = keyof typeof LANGUAGES;
 export const messages: Record<Language, Messages> = { si, ta, en };
 

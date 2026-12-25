@@ -30,3 +30,6 @@ create index if not exists appointments_day on appointments (day);
 
 -- One dentist: one patient in the chair per day.
 create unique index if not exists one_in_chair on appointments (day) where status = 'in_chair';
+
+-- Recent clinic login tries, to slow down password guessing.
+create table if not exists login_tries (at timestamptz not null);

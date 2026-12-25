@@ -2,13 +2,14 @@
 
 At a dental clinic, a 5:30 pm appointment sometimes starts around 7:00 pm. This project studies that problem as a business analysis case and builds a system that shows patients and the dentist the realistic time.
 
-**Status: in progress.** The clinic screen and patient booking work with invented sample data. It is not ready for real patients: anyone who knows the address can open the clinic screen, because there is no login yet.
+**Status: in progress.** The clinic screen and patient booking work with invented sample data. It is not ready for real patients yet: see "Before real use" in the design.
 
 ## Working now
 
 - Today's queue, with an expected time for each patient that moves when a treatment runs long
 - Arrived → Start → Done, with undo
 - Phone bookings, walk-ins and emergencies; overlapping bookings are refused
+- Clinic login with one shared password; sessions last 12 hours
 - Services list, without prices
 - Online booking from a phone: service, then day and time, then name and phone number
 - A private link for each patient with their expected time, how many are before them, and cancelling
@@ -16,7 +17,7 @@ At a dental clinic, a 5:30 pm appointment sometimes starts around 7:00 pm. This 
 
 ## Next
 
-Dentist interview, clinic login, turn alerts, follow-up visits, waiting-time reports.
+Dentist interview, turn alerts, follow-up visits, waiting-time reports.
 
 ## Documents
 
@@ -25,14 +26,17 @@ Dentist interview, clinic login, turn alerts, follow-up visits, waiting-time rep
 
 ## Run it
 
-Needs Node.js 22 or newer.
+Needs Node.js 22.18 or newer.
 
 ```
 cd app
 npm install
+npm run set-password
 npm run build
 npm start
 ```
+
+`set-password` asks for the clinic password and keeps only its hash, in `app/.env.local`, which Git ignores. Run it again to change the password, then restart the app.
 
 Open http://localhost:3000 for patients and http://localhost:3000/clinic for the clinic. Data is stored in `app/.data`; stop the app and delete that folder to start again with fresh sample data.
 

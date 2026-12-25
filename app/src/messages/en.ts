@@ -109,6 +109,13 @@ export const en = {
   errTooMany: "This phone number already has 4 upcoming bookings. Please call the clinic.",
   moreDays: "More days",
   isBooked: "Your time is booked.",
+  clinicLogin: "Clinic login",
+  password: "Password",
+  logIn: "Log in",
+  logOut: "Log out",
+  errPassword: "That password is not right. Try again.",
+  errTries: "Too many wrong tries. Wait 5 minutes, then try again.",
+  errNoPassword: "No clinic password is set yet. Run \"npm run set-password\", then restart the app.",
 };
 
 export type Messages = Record<keyof typeof en, string>;

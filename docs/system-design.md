@@ -64,7 +64,7 @@ PATIENT                          CLINIC: TODAY
 
 ### Language and ease of use
 
-- Sinhala, Tamil and English on every screen, patient and clinic. The language button is always visible, and the choice is remembered.
+- Sinhala, Tamil and English on every screen, patient and clinic. The site opens in English; one tap changes it, the language buttons are always visible, and the choice is remembered.
 - All text lives in translation files, one per language. A missing translation fails the automated check.
 - Sinhala and Tamil text is reviewed by a fluent speaker before real use.
 - [Proposal] Booking asks one thing per screen: treatment → day and time → name and phone → confirm.
@@ -95,6 +95,9 @@ PATIENT                          CLINIC: TODAY
 - Expected start = the later of the booked time and the previous patient's expected finish. For the patient in the chair, expected finish = the later of now and start time + treatment length.
 - Expected time is labelled an estimate and never shown earlier than the booked time.
 - Every status change stores a timestamp. Reports use these.
+- Clinic login: one shared password, chosen by the clinic (at least 10 characters). Only its scrypt hash is stored, outside Git. Sessions last 12 hours; changing the password ends them all.
+- After 10 wrong tries in 5 minutes, new logins pause for everyone until 5 minutes pass. People already logged in are not affected.
+- One shared password does not show who made a change. Separate staff accounts can come later if the dentist needs that.
 - Phone booking stays available through the clinic screen.
 - Online booking covers the next 14 days, needs 30 minutes notice, and starts every 15 minutes inside opening hours.
 - One phone number can hold 4 upcoming online bookings, so families can book but nobody can fill the diary.
@@ -112,7 +115,7 @@ PATIENT                          CLINIC: TODAY
 
 - Store only name, phone number, treatment type and appointment times. Treatment type is health-related, so all of it is treated as sensitive.
 - Development and the public demo use invented data only. No real patient data or clinic name in this repository.
-- Before real use: the dentist's agreement, a separate private database, backups, a data retention period, and a check of Sri Lanka's data protection requirements.
+- **Before real use:** HTTPS, the dentist's agreement, a separate private database, backups, a data retention period, and a check of Sri Lanka's data protection requirements.
 
 ## 8. Delivery order
 

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { listDay, listTreatments, type Appointment } from "@/lib/appointments";
 import { getDb } from "@/lib/db";
@@ -8,8 +9,11 @@ import { AddForm } from "../add-form";
 import { AutoRefresh } from "../auto-refresh";
 import { Header } from "../header";
 import { currentLanguage } from "../language";
+import { requireClinic } from "../session";
 import { StatusButtons } from "../status-buttons";
 import { Tooth } from "../tooth";
+
+export const metadata: Metadata = { robots: { index: false } };
 
 function Details({ a, t }: { a: Appointment; t: Messages }) {
   return (
@@ -28,6 +32,7 @@ function Expected({ text, time }: { text: string; time: string }) {
 }
 
 export default async function ClinicPage({ searchParams }: { searchParams: Promise<{ day?: string | string[] }> }) {
+  await requireClinic();
   const lang = await currentLanguage();
   const t = messages[lang];
   const now = new Date();

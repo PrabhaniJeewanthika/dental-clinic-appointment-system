@@ -108,6 +108,7 @@ legend { font-weight: 600; padding: 0; }
 .quick { display: none; }
 
 .pages { display: flex; flex-wrap: wrap; gap: 0 24px; margin-right: auto; }
+.pages button { border: 0; padding: 8px 0; color: var(--blue); text-decoration: underline; }
 .pages a { display: inline-flex; align-items: center; min-height: 48px; }
 .intro { display: flex; gap: 28px; align-items: center; background: var(--blue-dark); color: #fff; padding: 24px 28px; border-radius: 5px; }
 .services { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }

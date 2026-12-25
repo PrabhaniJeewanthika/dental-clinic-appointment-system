@@ -6,7 +6,9 @@ import { redirect } from "next/navigation";
 import { addAppointment, moveAppointment, type ErrorKey, type NewAppointment, type Result } from "@/lib/appointments";
 import { getDb } from "@/lib/db";
 import { bookOnline, cancelByPatient, type OnlineBooking } from "@/lib/patient";
+import { tryLogin, type LoginResult } from "@/lib/login";
 import { isLanguage } from "@/messages";
+import { endSession, requireClinic, startSession, storedPassword } from "./session";
 
 const text = (form: FormData, key: string) => {
   const v = form.get(key);
@@ -20,9 +22,24 @@ export async function setLanguage(form: FormData) {
   }
 }
 
+export async function logIn(
+  _prev: Exclude<LoginResult, "ok"> | null, form: FormData,
+): Promise<Exclude<LoginResult, "ok"> | null> {
+  const result = await tryLogin(await getDb(), text(form, "password"), storedPassword(), new Date());
+  if (result !== "ok") return result;
+  await startSession();
+  redirect("/clinic");
+}
+
+export async function logOut() {
+  await endSession();
+  redirect("/clinic/login");
+}
+
 export type AddState = { result: Result; values: NewAppointment; attempt: number } | null;
 
 export async function add(prev: AddState, form: FormData): Promise<AddState> {
+  await requireClinic();
   const values: NewAppointment = {
     kind: text(form, "kind"), name: text(form, "name"), phone: text(form, "phone"),
     treatment: text(form, "treatment"), day: text(form, "day"), time: text(form, "time"),
@@ -33,6 +50,7 @@ export async function add(prev: AddState, form: FormData): Promise<AddState> {
 }
 
 export async function move(_prev: Result | null, form: FormData): Promise<Result> {
+  await requireClinic();
   const result = await moveAppointment(
     await getDb(), Number(text(form, "id")), text(form, "seen"), text(form, "action"), new Date(),
   );
