@@ -11,3 +11,5 @@ export const isLanguage = (v: unknown): v is Language => typeof v === "string" &
 
 export const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ""));
+
+export const treatmentName = (t: Messages, id: string) => t[`t_${id}` as keyof Messages] ?? id;

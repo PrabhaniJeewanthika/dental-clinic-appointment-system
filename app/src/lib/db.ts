@@ -4,15 +4,26 @@ import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { addMinutes, clinicDay, MINUTE } from "./time";
 
-// Placeholder lengths until the dentist gives real ones.
+// Draft list and placeholder lengths, in display order, until the dentist confirms them.
 const TREATMENTS: [string, number][] = [
-  ["checkup", 15], ["braces", 20], ["cleaning", 30], ["filling", 30], ["extraction", 30], ["root_canal", 60],
+  ["checkup", 15],
+  ["cleaning", 30],
+  ["filling", 30],
+  ["root_canal", 60],
+  ["extraction", 30],
+  ["plates", 30],
+  ["braces", 20],
+  ["crown", 45],
+  ["children", 20],
 ];
 
 export async function setUp(db: PGlite) {
   await db.exec(await readFile(path.join(process.cwd(), "db", "schema.sql"), "utf8"));
-  for (const [id, minutes] of TREATMENTS) {
-    await db.query("insert into treatments values ($1, $2) on conflict (id) do nothing", [id, minutes]);
+  for (const [position, [id, minutes]] of TREATMENTS.entries()) {
+    await db.query(
+      "insert into treatments (id, minutes, position) values ($1, $2, $3) on conflict (id) do nothing",
+      [id, minutes, position],
+    );
   }
 }
 

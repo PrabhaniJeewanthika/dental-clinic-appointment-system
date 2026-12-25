@@ -40,7 +40,7 @@ export async function listDay(db: PGlite, day: string): Promise<Appointment[]> {
 
 export async function listTreatments(db: PGlite) {
   const { rows } = await db.query<{ id: string; minutes: number }>(
-    "select id, minutes from treatments order by minutes, id",
+    "select id, minutes from treatments order by position",
   );
   return rows;
 }

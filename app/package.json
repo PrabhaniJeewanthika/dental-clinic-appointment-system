@@ -6,9 +6,9 @@
   "scripts": {
     "dev": "next dev -H localhost",
     "build": "next build",
-    "start": "next start -H localhost",
+    "start": "node --liftoff-only node_modules/next/dist/bin/next start -H localhost",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --no-file-parallelism"
+    "test": "vitest run"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",

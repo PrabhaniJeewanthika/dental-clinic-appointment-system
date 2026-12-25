@@ -18,14 +18,21 @@ export function StatusButtons({ id, status, t, isToday, chairBusy }: Props) {
   const [result, action, pending] = useActionState(move, null);
   const main = MAIN[status];
   const showMain = main && (isToday || main === "done") && !(main === "start" && chairBusy);
+  const closed = ["done", "no_show", "cancelled"].includes(status);
+  const others = OTHER[status].map((a) => (
+    <button key={a} name="action" value={a} disabled={pending}>{t[a]}</button>
+  ));
   return (
     <form action={action} className="actions">
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="seen" value={status} />
       {showMain && <button className="main" name="action" value={main} disabled={pending}>{t[main]}</button>}
-      {OTHER[status].map((a) => (
-        <button key={a} name="action" value={a} disabled={pending}>{t[a]}</button>
-      ))}
+      {closed ? others : (
+        <details key={status} className="more">
+          <summary>{t.more}</summary>
+          <div>{others}</div>
+        </details>
+      )}
       {result && !result.ok && <p role="alert" className="error">{t[result.error]}</p>}
     </form>
   );

@@ -23,7 +23,7 @@ Labels: **[Observed]** reported by a patient of the clinic · **[Assumption]** t
 
 **Success measure:** median and longest wait (actual start minus booked time), compared before and after. No improvement is claimed until it is measured.
 
-**Not in version 1:** billing, medical records, X-rays, stock, online payment, SMS/WhatsApp messages, multiple branches.
+**Not in version 1:** billing, medical records, X-rays, stock, online payment, multiple branches, a separate mobile app (the website is built to work well on phones).
 
 **Failure would be:** more work for the dentist during treatment, or patients who only phone being shut out.
 
@@ -33,6 +33,12 @@ Labels: **[Observed]** reported by a patient of the clinic · **[Assumption]** t
 - Picks a treatment type, sees only slots long enough for it, and books with name and phone number.
 - Receives a private link showing booked time, **expected time now**, and patients ahead (a count, never names).
 - Can cancel from the same link.
+- Gets an alert on their phone as their turn approaches: "About 30 minutes until your turn". See "Turn alerts".
+
+**Services page**
+- Lists each treatment with a one-line description, in all three languages. **No prices**, because they change.
+- [Observed] Tooth removal, plates, fillings and nerve fillings are offered, among many others. [Assumption] The other entries are a draft for the dentist to correct.
+- The same list feeds the booking form, so a new service appears in both places.
 
 **Clinic (dentist or assistant, login required)**
 - Today's list, with one main button per patient: Arrived → Start → Done. Also: No-show.
@@ -66,6 +72,21 @@ PATIENT                          CLINIC: TODAY
 - [Proposal] A family member can book for someone else, such as a child or an older parent.
 - [Proposal] Layouts are tested in all three languages, on a small phone and on a computer.
 
+### Turn alerts
+
+- Requested: the patient's phone shows how long is left until their turn, as a prediction.
+- [Proposal] Alert when about 30 minutes remain, again when they are next, and when an already announced time moves by 15 minutes or more. No other alerts.
+- The wording always says "about", because the time is an estimate.
+- Patients choose to receive alerts, and can stop them.
+- Lock-screen text never names the treatment.
+- **To decide with the dentist:** browser notifications (no message fee, but the patient must allow them, and iPhones need the site added to the home screen) or SMS (reaches every phone, but each message costs money).
+
+### Look
+
+- Professional and plain: white page, blue for actions, one animated tooth beside the current patient. Animation stops for people who turn motion off.
+- One main button per patient. Less common choices sit under "More options".
+- On phones, two fixed buttons jump to the waiting list and the add form.
+
 ## 5. Main rules [Proposal]
 
 - Slot length comes from the treatment type. Starting values are placeholders until the dentist gives real ones.
@@ -94,15 +115,17 @@ PATIENT                          CLINIC: TODAY
 
 1. Clinic screen: today's list, add booking, statuses
 2. Patient booking and private status link
-3. Follow-ups and reports
-4. Demo with sample data, dentist feedback, changes
-5. Real use, only after section 7 is complete
+3. Turn alerts
+4. Follow-ups and reports
+5. Demo with sample data, dentist feedback, changes
+6. Real use, only after section 7 is complete
 
 ## 9. Questions for the dentist
 
 1. What usually causes the delay: long treatments, emergencies, late patients, or a late start?
-2. How long does each common treatment take?
+2. Is the service list right, and how long does each treatment take?
 3. Who would press Arrived / Start / Done: the dentist or an assistant?
 4. Should online bookings be confirmed automatically or approved by the clinic?
+5. Should turn alerts be free browser notifications, or SMS that the clinic pays for?
 
 Until answered, version 1 assumes an assistant updates statuses and bookings are confirmed automatically.

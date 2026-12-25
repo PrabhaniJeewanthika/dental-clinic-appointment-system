@@ -1,6 +1,7 @@
 create table if not exists treatments (
   id text primary key,
-  minutes integer not null check (minutes between 5 and 240)
+  minutes integer not null check (minutes between 5 and 240),
+  position integer not null
 );
 
 create table if not exists appointments (

@@ -3,23 +3,28 @@ import { listDay, listTreatments, type Appointment } from "@/lib/appointments";
 import { getDb } from "@/lib/db";
 import { estimateQueue, waitingOrder } from "@/lib/queue";
 import { clinicDay, isDay, shiftDay, showTime } from "@/lib/time";
-import { fill, LANGUAGES, messages, type Messages } from "@/messages";
-import { setLanguage } from "./actions";
+import { fill, messages, treatmentName, type Messages } from "@/messages";
 import { AddForm } from "./add-form";
 import { AutoRefresh } from "./auto-refresh";
+import { Header } from "./header";
 import { currentLanguage } from "./language";
 import { StatusButtons } from "./status-buttons";
-
-const treatmentName = (t: Messages, id: string) => t[`t_${id}` as keyof Messages] ?? id;
+import { Tooth } from "./tooth";
 
 function Details({ a, t }: { a: Appointment; t: Messages }) {
   return (
     <p className="details">
       {treatmentName(t, a.treatment)}, {fill(t.minutes, { n: a.minutes })}
       {a.kind === "walk_in" && <>, {t.walk_in}</>}
-      {a.phone && <> · <a href={`tel:${a.phone}`}>{a.phone}</a></>}
+      {a.phone && <a href={`tel:${a.phone}`}>{a.phone}</a>}
     </p>
   );
+}
+
+/** Splits "Expected {time}" so the time itself can be large, in any word order. */
+function Expected({ text, time }: { text: string; time: string }) {
+  const [before, after] = text.split("{time}");
+  return <span className="expected">{before}<strong>{time}</strong>{after}</span>;
 }
 
 export default async function ClinicPage({ searchParams }: { searchParams: Promise<{ day?: string | string[] }> }) {
@@ -45,14 +50,7 @@ export default async function ClinicPage({ searchParams }: { searchParams: Promi
   return (
     <>
       <AutoRefresh />
-      <header className="top">
-        <p className="brand">{t.appName}</p>
-        <form action={setLanguage} className="languages">
-          {Object.entries(LANGUAGES).map(([id, label]) => (
-            <button key={id} name="lang" value={id} lang={id} aria-pressed={id === lang}>{label}</button>
-          ))}
-        </form>
-      </header>
+      <Header lang={lang} page="appointments" />
 
       <main>
         <div className="day">
@@ -75,6 +73,8 @@ export default async function ClinicPage({ searchParams }: { searchParams: Promi
           <div>
             {(isToday || inChair) && (
               <section className="chair" aria-labelledby="chair">
+                <Tooth busy={!!inChair} />
+                <div>
                 <h2 id="chair">{inChair ? t.inChairNow : t.chairEmpty}</h2>
                 {inChair && (
                   <>
@@ -84,17 +84,18 @@ export default async function ClinicPage({ searchParams }: { searchParams: Promi
                     <StatusButtons id={inChair.id} status="in_chair" t={t} isToday={isToday} />
                   </>
                 )}
+                </div>
               </section>
             )}
 
-            <section aria-labelledby="waiting">
+            <section aria-labelledby="waiting" className="queue">
               <h2 id="waiting">{t.waiting} ({waiting.length})</h2>
               {waiting.length === 0 && <p className="empty">{t.waitingEmpty}</p>}
               <ol className="list">
                 {waiting.map((a) => (
                   <li key={a.id} className={a.kind === "emergency" ? "emergency" : undefined}>
                     <div className="when">
-                      {isToday && <strong>{fill(t.expectedAt, { time: showTime(expected.get(a.id)!) })}</strong>}
+                      {isToday && <Expected text={t.expectedAt} time={showTime(expected.get(a.id)!)} />}
                       <span>{a.kind === "emergency" ? t.emergency : fill(t.bookedFor, { time: showTime(a.startsAt) })}</span>
                     </div>
                     <div className="who">
@@ -109,7 +110,7 @@ export default async function ClinicPage({ searchParams }: { searchParams: Promi
             </section>
 
             {closed.length > 0 && (
-              <details>
+              <details className="closed">
                 <summary>{t.finished} ({closed.length})</summary>
                 <ol className="list">
                   {closed.map((a) => (
@@ -139,6 +140,11 @@ export default async function ClinicPage({ searchParams }: { searchParams: Promi
           </section>
         </div>
       </main>
+
+      <nav className="quick">
+        <a href="#waiting">{t.waiting}</a>
+        <a href="#add">{t.addPatient}</a>
+      </nav>
     </>
   );
 }
