@@ -36,7 +36,7 @@ npm run build
 npm start
 ```
 
-`set-password` asks for the clinic password and keeps only its hash, in `app/.env.local`, which Git ignores. Run it again to change the password, then restart the app.
+`set-password` (or `npm run set-password:window`, a small window on Windows) asks for the clinic password and keeps only its hash, in `app/.env.local`, which Git ignores. Run it again to change the password, then restart the app.
 
 Open http://localhost:3000 for patients and http://localhost:3000/clinic for the clinic. Data is stored in `app/.data`; stop the app and delete that folder to start again with fresh sample data.
 

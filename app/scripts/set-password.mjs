@@ -36,10 +36,20 @@ function stop(message) {
   process.exit(1);
 }
 
-if (!process.stdin.isTTY) stop("Run this in a terminal window.");
-const password = await ask(`New clinic password (at least ${MIN_LENGTH} characters, hidden while typing): `);
+let password;
+if (process.argv.includes("--stdin")) {
+  // Used by set-password-window.ps1, which has already asked twice.
+  process.stdin.setEncoding("utf8");
+  password = "";
+  for await (const part of process.stdin) password += part;
+} else {
+  if (!process.stdin.isTTY) stop("Run this in a terminal window.");
+  password = await ask(`New clinic password (at least ${MIN_LENGTH} characters, hidden while typing): `);
+}
 if (password.length < MIN_LENGTH) stop(`Too short. Use at least ${MIN_LENGTH} characters. Nothing was changed.`);
-if (password !== (await ask("Type it again: "))) stop("The two did not match. Nothing was changed.");
+if (!process.argv.includes("--stdin") && password !== (await ask("Type it again: "))) {
+  stop("The two did not match. Nothing was changed.");
+}
 
 const other = existsSync(file)
   ? readFileSync(file, "utf8").split(/\r?\n/).filter((l) => l && !l.startsWith(`${KEY}=`))

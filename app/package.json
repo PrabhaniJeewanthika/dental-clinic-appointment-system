@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "node --liftoff-only node_modules/next/dist/bin/next start -H localhost",
     "set-password": "node scripts/set-password.mjs",
+    "set-password:window": "powershell -NoProfile -STA -ExecutionPolicy Bypass -File scripts/set-password-window.ps1",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
