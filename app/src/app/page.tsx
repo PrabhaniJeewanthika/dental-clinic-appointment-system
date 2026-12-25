@@ -2,9 +2,10 @@ import Link from "next/link";
 import { listTreatments } from "@/lib/appointments";
 import { getDb } from "@/lib/db";
 import { messages, treatmentName, type Messages } from "@/messages";
+import { ClinicScene } from "./clinic-scene";
 import { Header } from "./header";
 import { currentLanguage } from "./language";
-import { Tooth } from "./tooth";
+import { ServicePicture } from "./tooth";
 
 export default async function HomePage() {
   const lang = await currentLanguage();
@@ -13,21 +14,29 @@ export default async function HomePage() {
   return (
     <>
       <Header lang={lang} page="patient" />
-      <main>
-        <div className="intro">
-          <Tooth busy />
-          <div>
-            <h1>{t.services}</h1>
-            <p>{t.servicesNote}</p>
+      <section className="hero">
+        <div>
+          <div className="hero-text">
+            <h1>{t.heroTitle}</h1>
+            <p>{t.heroText}</p>
+            <a className="button" href="#services">{t.bookNow}</a>
           </div>
+          <ClinicScene />
         </div>
+      </section>
+      <main>
+        <h2 id="services" className="section-title">{t.services}</h2>
+        <p className="note">{t.servicesNote}</p>
         <ul className="services">
           {treatments.map(({ id }) => (
             <li key={id}>
               <Link href={`/book?service=${id}`}>
-                <strong>{treatmentName(t, id)}</strong>
-                <span>{t[`about_${id}` as keyof Messages]}</span>
-                <em>{t.seeTimes}</em>
+                <ServicePicture id={id} />
+                <span className="words">
+                  <strong>{treatmentName(t, id)}</strong>
+                  <span>{t[`about_${id}` as keyof Messages]}</span>
+                  <em>{t.seeTimes}</em>
+                </span>
               </Link>
             </li>
           ))}

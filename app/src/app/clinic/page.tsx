@@ -11,7 +11,7 @@ import { Header } from "../header";
 import { currentLanguage } from "../language";
 import { requireClinic } from "../session";
 import { StatusButtons } from "../status-buttons";
-import { Tooth } from "../tooth";
+import { ServicePicture, Tooth } from "../tooth";
 
 export const metadata: Metadata = { robots: { index: false } };
 
@@ -99,6 +99,7 @@ export default async function ClinicPage({ searchParams }: { searchParams: Promi
                       {isToday && <Expected text={t.expectedAt} time={showTime(expected.get(a.id)!)} />}
                       <span>{a.kind === "emergency" ? t.emergency : fill(t.bookedFor, { time: showTime(a.startsAt) })}</span>
                     </div>
+                    <ServicePicture id={a.treatment} />
                     <div className="who">
                       <p className="name">{a.name}</p>
                       <Details a={a} t={t} />
@@ -117,7 +118,8 @@ export default async function ClinicPage({ searchParams }: { searchParams: Promi
                   {closed.map((a) => (
                     <li key={a.id}>
                       <div className="when"><span>{fill(t.bookedFor, { time: showTime(a.startsAt) })}</span></div>
-                      <div className="who">
+                      <ServicePicture id={a.treatment} />
+                    <div className="who">
                         <p className="name">{a.name}</p>
                         <Details a={a} t={t} />
                         <p className={`state ${a.status}`}>{t[`status_${a.status}`]}</p>

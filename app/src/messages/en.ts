@@ -116,6 +116,9 @@ export const en = {
   errPassword: "That password is not right. Try again.",
   errTries: "Too many wrong tries. Wait 5 minutes, then try again.",
   errNoPassword: "No clinic password is set yet. Run \"npm run set-password\", then restart the app.",
+  heroTitle: "Know your real time before you leave home",
+  heroText: "Book on your phone, then follow the queue live and come when your turn is near.",
+  bookNow: "Book an appointment",
 };
 
 export type Messages = Record<keyof typeof en, string>;

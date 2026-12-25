@@ -7,7 +7,7 @@ import { fill, messages, treatmentName, type Messages } from "@/messages";
 import { AutoRefresh } from "../../auto-refresh";
 import { Header } from "../../header";
 import { currentLanguage } from "../../language";
-import { Tooth } from "../../tooth";
+import { QueuePicture, ServicePicture, Tooth } from "../../tooth";
 import { CancelForm } from "./cancel-form";
 import { SaveLink } from "./save-link";
 
@@ -55,7 +55,7 @@ export default async function MyAppointmentPage({ params }: { params: Promise<{ 
       <Header lang={lang} page="patient" />
       <main className="narrow">
         <section className="turn">
-          <Tooth busy={a.status === "in_chair"} />
+          <Tooth busy={a.status === "in_chair"} happy={upcoming || a.status === "done"} />
           <div>
             <h1>{headline(t, view, now)}</h1>
             {upcoming && a.status === "booked" && <p>{t.isBooked}</p>}
@@ -65,10 +65,12 @@ export default async function MyAppointmentPage({ params }: { params: Promise<{ 
           </div>
         </section>
 
+        {queue && queue.ahead > 0 && <QueuePicture ahead={queue.ahead} />}
+
         <dl className="facts">
           {queue && <div className="big"><dt>{t.expectedTime}</dt><dd>{showTime(queue.expected)}</dd></div>}
           <div><dt>{t.bookedTime}</dt><dd>{showDay(day, lang)}, {showTime(a.startsAt)}</dd></div>
-          <div><dt>{t.treatment}</dt><dd>{treatmentName(t, a.treatment)}</dd></div>
+          <div><dt>{t.treatment}</dt><dd className="with-picture"><ServicePicture id={a.treatment} />{treatmentName(t, a.treatment)}</dd></div>
           <div><dt>{t.patientName}</dt><dd>{a.name}</dd></div>
         </dl>
 

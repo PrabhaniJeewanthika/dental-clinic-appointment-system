@@ -7,6 +7,7 @@ import { clinicTime, showDay, showTime } from "@/lib/time";
 import { messages, treatmentName } from "@/messages";
 import { Header } from "../header";
 import { currentLanguage } from "../language";
+import { ServicePicture } from "../tooth";
 import { DetailsForm } from "./details-form";
 
 /** Keeps the times visible on a phone without scrolling past two weeks of days. */
@@ -36,7 +37,8 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
     <>
       <Header lang={lang} page="patient" />
       <main className="narrow">
-        <p className="picked">
+        <p className="picked service">
+          <ServicePicture id={treatment.id} />
           <strong>{treatmentName(t, treatment.id)}</strong> <Link href="/">{t.changeService}</Link>
         </p>
         {start ? (
